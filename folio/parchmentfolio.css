@@ -1,5 +1,4 @@
-/* BlairProject Lite - Lucide | WarmAsh
-Original icons: Lucide and Feather (Cole Bemis). Adapted colors and sprite layout.
+/* Original icons: Lucide and Feather (Cole Bemis). Adapted colors and sprite layout.
 Lucide License — https://lucide.dev/license
 
 ISC License
@@ -16,16 +15,181 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Blairp Lite adaptation: recoloring and sprite assembly from user-supplied Lucide PNG exports. Original release version not recorded in the source PNGs. See the official license page for the full list of Feather-derived icons.
+Recoloring and sprite assembly from user-supplied Lucide PNG exports. Original release version not recorded in the source PNGs. See the official license page for the full list of Feather-derived icons.
 */
-:root{--l-1:#EAE8E3;--l-2:#55564B;--l-3:#626454;--l-4:#59634B;--l-5:#545F49;--l-6:#666955;--l-7:#4D5841;--l-8:#59634B;--l-9:#545F49;--l-10:#808080;--l-11:#C8C8C8;--l-12:#aaa;--l-13:#424242;--l-14:#eee;--l-15:#B5A69A;--l-16:rgba(234,232,227,0.05);--l-17:#60654F;--l-18:#707460;--l-19:#5C604D;--l-24:4px;--l-25:24px;--l-26:24px;--l-27:85px;--l-28:100px;--l-29:15px;--l-30:12px;--l-31:22px;--l-32:140px;--l-33:54px;--l-34:25px;--l-35:125px;--l-36:36px;--l-37:1;--l-38:11px;--l-39:10px;--l-40:15px;--l-41:10px;--l-42:9px;--l-43:9px;--l-44:9px;--l-45:9px;--l-46:11.5px;--l-47:8px;--l-48:8.5px;--l-49:10px;--l-50:9px;--l-51:5px;--l-52:10px;--l-53:12px;--l-54:8.5px;--l-55:11px;--l-56:11px;--l-57:10px;--l-58:15px;--l-59:12px;--l-60:9px;--l-61:10px;--l-62:11px;--l-63:10px;--l-64:8.5px;--l-65:10px;--l-66:8.5px;--l-67:12px;--l-68:5px;--l-69:8.5px;--l-70:9px;--l-71:10px;--l-72:24px;--l-73:10px;--l-74:10px;--l-75:9px;--l-76:11px;--l-77:15px;--l-78:18px;--l-79:12px;--l-80:12px;--l-81:10px;}
+/* Variables: guía de referencia
+   Los valores de :root se pueden modificar sin cambiar los selectores.
+
+   --l-1            Color de fondo
+   --l-2            Color del texto principal
+   --l-3            Color del texto secundario
+   --l-4            Color de enlaces
+   --l-5            Color de enlaces al pasar el cursor o enfocar
+   --l-6            Color de acento y controles
+   --l-7            Color del título de obra
+   --l-8            Color de fandoms
+   --l-9            Color de relaciones
+   --l-10           Color de bordes
+   --l-11           Color de borde al enfocar
+   --l-12           Color de contorno
+   --l-13           Fondo de texto seleccionado
+   --l-14           Color de texto seleccionado
+   --l-15           Color de aviso
+   --l-16           Fondo semitransparente
+   --l-17           Color alterno de tags 1
+   --l-18           Color alterno de tags 2
+   --l-19           Color alterno de tags 3
+   --l-24           Ancho y alto de barra de desplazamiento
+   --l-25           Espacio interior de notas
+   --l-26           Espacio interior del formulario de comentarios
+   --l-27           Perfil icono
+   --l-28           Espacio reservado para el avatar
+   --l-29           Archivo margen
+   --l-30           Serie exterior margen
+   --l-31           Serie exterior separacion
+   --l-32           Altura máxima del bloque exterior de series
+   --l-33           Dimensiones del cuadro de clasificación
+   --l-34           Dimensiones de símbolos de clasificación
+   --l-35           Altura máxima del resumen de tarjeta
+   --l-36           Altura máxima de tags de tarjeta
+   --l-37           Opacidad de iconos
+   --l-38           Bookmark usuario
+   --l-39           Bookmark accion
+   --l-40           Archivo titulo
+   --l-41           Archivo datos
+   --l-42           Archivo resumen
+   --l-43           Archivo fecha
+   --l-44           Bookmark tags
+   --l-45           Archivo tags secundarios
+   --l-46           Inicio titulo
+   --l-47           Inicio datos
+   --l-48           Inicio base
+   --l-49           Inicio favoritos
+   --l-50           News texto
+   --l-51           News meta
+   --l-52           Social texto
+   --l-53           Descripcion interior
+   --l-54           Fecha interior
+   --l-55           Stats interior
+   --l-56           Dashboard
+   --l-57           Fecha general
+   --l-58           Titulo listado
+   --l-59           Tamaño de letra de botones
+   --l-60           Nota interior
+   --l-61           Serie en obra
+   --l-62           Comentario
+   --l-63           Respuesta
+   --l-64           Kudos lista
+   --l-65           Footer titulo
+   --l-66           Footer texto
+   --l-67           Filtro texto
+   --l-68           Letra micro
+   --l-69           Letra pequena
+   --l-70           Letra notas
+   --l-71           Letra secundaria
+   --l-72           Tamaño de letra destacado (24 px)
+   --l-73           Autor interior
+   --l-74           Navegacion secundaria
+   --l-75           Navegacion terciaria
+   --l-76           Accion secundaria
+   --l-77           Tamaño de texto base
+   --l-78           Tamaño de títulos principales
+   --l-79           Normal datos
+   --l-80           Normal resumen
+   --l-81           Coleccion meta
+*/
+/* Paleta, escalas y dimensiones. */
+:root{
+  --l-1:#EAE8E3;
+  --l-2:#55564B;
+  --l-3:#626454;
+  --l-4:#59634B;
+  --l-5:#545F49;
+  --l-6:#666955;
+  --l-7:#4D5841;
+  --l-8:#59634B;
+  --l-9:#545F49;
+  --l-10:#808080;
+  --l-11:#C8C8C8;
+  --l-12:#aaa;
+  --l-13:#424242;
+  --l-14:#eee;
+  --l-15:#B5A69A;
+  --l-16:rgba(234,232,227,0.05);
+  --l-17:#60654F;
+  --l-18:#707460;
+  --l-19:#5C604D;
+  --l-24:4px;
+  --l-25:24px;
+  --l-26:24px;
+  --l-27:85px;
+  --l-28:100px;
+  --l-29:15px;
+  --l-30:12px;
+  --l-31:22px;
+  --l-32:140px;
+  --l-33:54px;
+  --l-34:25px;
+  --l-35:125px;
+  --l-36:36px;
+  --l-37:1;
+  --l-38:11px;
+  --l-39:10px;
+  --l-40:15px;
+  --l-41:10px;
+  --l-42:9px;
+  --l-43:9px;
+  --l-44:9px;
+  --l-45:9px;
+  --l-46:11.5px;
+  --l-47:8px;
+  --l-48:8.5px;
+  --l-49:10px;
+  --l-50:9px;
+  --l-51:5px;
+  --l-52:10px;
+  --l-53:12px;
+  --l-54:8.5px;
+  --l-55:11px;
+  --l-56:11px;
+  --l-57:10px;
+  --l-58:15px;
+  --l-59:12px;
+  --l-60:9px;
+  --l-61:10px;
+  --l-62:11px;
+  --l-63:10px;
+  --l-64:8.5px;
+  --l-65:10px;
+  --l-66:8.5px;
+  --l-67:12px;
+  --l-68:5px;
+  --l-69:8.5px;
+  --l-70:9px;
+  --l-71:10px;
+  --l-72:24px;
+  --l-73:10px;
+  --l-74:10px;
+  --l-75:9px;
+  --l-76:11px;
+  --l-77:15px;
+  --l-78:18px;
+  --l-79:12px;
+  --l-80:12px;
+  --l-81:10px;
+}
+/* Noticias. */
 #outer #main .datetime,#outer #main .posted:not(.datetime),#outer #main time:not(.datetime):not(.datetime *):not(.posted *),#outer #main .news-show .published:not(:has(.datetime)),#outer #main p.meta>span.published:not(:has(.datetime)){font-size:var(--l-57)!important;}
+/* Base visual y reglas comunes. */
 #outer #main :is(.datetime,.posted) :is(abbr,time){font-size:inherit!important;}
+/* Interior de obras. */
 html,body,#outer,#outer *:not(pre,code,kbd,samp,pre *,code *,kbd *,samp *,.userstuff[role="article"] *,.chapter>.userstuff *),#modal,#tos_prompt,#outer #workskin .userstuff,:is(#modal,#tos_prompt) *:not(pre,code,kbd,samp,pre *,code *,kbd *,samp *){font-family:Georgia,serif!important;}
+/* Inbox. */
 #outer #main #inbox-form .userstuff,#outer #main #inbox-form .userstuff *,#outer #main textarea#comment_content,#outer #main dl.series.meta>dd:nth-of-type(5):not(.stats),#outer #main dl.series.meta>dd:nth-of-type(5):not(.stats) *,#outer #main .news .post blockquote,#outer #main .news .post blockquote *,#outer #main .news .post p.meta,#outer #main .news .post p.meta *,#outer #main time,#outer #main time *,#outer #inner :is(.notice,.error,.caution,.alert,.warning,.flash,.success,.comment_error,.kudos_error) *,#outer #inner :is(.notice,.error,.caution,.alert,.warning,.flash,.success,.comment_error,.kudos_error),#outer #main :is(.notes,.datetime,.posted,.statistics,.character_counter,.footnote,.instructions) *,#outer #main :is(.notes,.datetime,.posted,.statistics,.character_counter,.footnote,.instructions),#outer #main :is(#feedback,#comments,#add_comment) textarea,#modal :is(.notice,.error,.caution,.alert,.footnote) *,#outer #main.statistics-index :is(dl,table) *,#outer #main dl.series.meta>dd:is(:nth-of-type(2),:nth-of-type(3)) *,#outer #main.statistics-index :is(dl,table),#outer #main dl.series.meta>dd:is(:nth-of-type(2),:nth-of-type(3)),#modal :is(.notice,.error,.caution,.alert,.footnote),#outer #main .news .post :is(.userstuff,.summary) *,#outer #main .news .post :is(.userstuff,.summary),#tos_prompt :is(.notice,.error) *,#outer #main :is(textarea[name="comment[content]"],h4.viewed,dl.stats,p.kudos),#outer #main :is(h4.viewed,dl.stats,p.kudos) *,:is(#outer #main .comment,#outer #main.news-show) .userstuff *,#tos_prompt :is(.notice,.error),:is(#outer #main .comment,#outer #main.news-show) .userstuff{font-family:Roboto,Helvetica,Arial,sans-serif!important;}
 #outer *,#modal *,#tos_prompt *,:is(#outer,#modal,#tos_prompt) *::before,:is(#outer,#modal,#tos_prompt) *::after{border-color:var(--l-10)!important;outline-color:var(--l-12)!important;}
 #modal .icon,#tos_prompt a,#outer :is(a,span,p,label,legend,h1,h2,h3,h4,h5,h6,img),#outer a:is(:link,:visited,:hover,:focus),#outer :is(.icon,.logo,.tag),#outer .tag:is(:hover,:focus),#modal :is(a,label){background-color:transparent!important;border:none!important;box-shadow:none!important;text-shadow:none!important;}
 #outer .warnings.module,#outer :is(.notice,.error,.caution,.alert,.success,.flash,.warning),#modal :is(.notice,.error,.caution,.alert),#tos_prompt :is(.notice,.error){background-color:var(--l-16)!important;background-image:none!important;border-color:var(--l-10)!important;box-shadow:none!important;}
+/* Acciones. */
 #outer .navigation .selected,#outer :is(.pagination,.actions,.navigation,.filters) .current,#outer :is(.current,.selected){background-color:var(--l-16)!important;border-color:var(--l-10)!important;box-shadow:none!important;}
 #outer :is(a,button,input,select,textarea):focus-visible{outline:1px dotted var(--l-12)!important;}
 ::selection{background:var(--l-13)!important;color:var(--l-14)!important;}
@@ -35,8 +199,11 @@ body,input,textarea,select,button{font-size:var(--l-77)!important;letter-spacing
 a,a:link,a:visited{color:var(--l-4)!important;text-shadow:none!important;}
 a:hover,a:focus{color:var(--l-5)!important;}
 #workskin,#workskin .userstuff,.comment .userstuff{color:var(--l-2)!important;}
+/* Dashboard, perfil y navegación. */
 #outer,#inner,#main,#dashboard,#dashboard.own,legend,.module,.wrapper,.group,.region,.listbox,.listbox .index,.secondary,.blurb,.blurb .header,dl.meta,.comment,.thread,.heading,.bookmark,.bookmark .status span,.toggled form,.dynamic form,.own,.draft,.child,.unread,.replied,.annotation,.system .intro,#comments,#kudos,#feedback,#main .navigation,#main .actions li,.bookmark :is(.user,.status,.notes,.meta),#dashboard :is(ul,li),#header :is(.primary,.secondary){background-color:var(--l-1)!important;border:none!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;}
+/* Cabecera, cuenta y buscador. */
 #header{border:none!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;background:var(--l-1)!important;height:auto!important;min-height:0!important;overflow:visible!important;box-sizing:border-box!important;padding:8px!important;}
+/* Pie de página. */
 #footer,fieldset,form :is(dl,dt,dd){border-radius:0!important;text-shadow:none!important;}
 hr,#main :is(table,th,td,tr,thead,tbody){border:none!important;box-shadow:none!important;}
 #main :is(th,td){background-color:var(--l-1)!important;color:var(--l-2)!important;}
@@ -44,6 +211,7 @@ button,.action,.actions .current,.current,#header .primary input,#header .user a
 button:hover,.action:hover,#main .actions li a:hover,.actions :is(a,input):hover,:is(#header .user,#main .navigation) a:hover{color:var(--l-5)!important;text-decoration:underline!important;}
 #header h1.heading{order:2!important;flex:0 0 100%!important;min-width:0!important;float:none!important;position:static!important;height:auto!important;line-height:normal!important;margin:8px 0 0!important;padding:0!important;width:100%!important;text-align:center!important;}
 #header h1.heading a{display:inline-block!important;line-height:1.25!important;}
+/* Inicio y ventanas compactas. */
 #header>.clear,#header #greeting p.icon,#header ul.primary>li:not(.search),#outer #inner #main .bookmark.blurb:has(>.user.module:not(.own))>.new.dynamic:empty,#outer #inner #main>.work:has(>ul.work.navigation.actions)>#work-skin#work-skin>#workskin#workskin>.preface.preface:not(.afterword)>.summary>h3.heading,#outer #inner #main.series-show.series-show.series-show:is(*,dl):not(.works-show):not(.chapters-show)>ul.navigation.actions:not(.hidden,[hidden],.landmark,.work,.chapter,.pagination,.blurb *,.filters *,#workskin *,#feedback *,.splash *,.user.home>.primary.header *,:is(#collection-page,.collection.home.profile)>.primary.header *,.userstuff *,.work.navigation *,.chapter.actions *,.menu *,.dropdown *,.comment *,.thread *):is(*,#b#b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b)>li:not(.hidden):not([hidden]):has(>.current):not(:has(>a)):not(:has(>form)),#outer #inner #main>.work:has(>ul.work.navigation.actions):has(>#work-skin>#workskin>.preface)>.wrapper>dl.work.meta>dd.stats>dl.stats>dt:is(.published,.status),dl.work.meta dl.stats dt:is(.published,.status),dl.work.meta :is(dt,dd):is(.character,.language,.rating,.category,.fandom,.freeform,.relationship){display:none!important;}
 #header #greeting,#header ul.primary{float:none!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;overflow:visible!important;}
 #header #greeting{order:1!important;flex:0 0 100%!important;position:relative!important;top:auto!important;right:auto!important;padding:0!important;z-index:20!important;width:100%!important;max-width:100%!important;}
@@ -51,6 +219,7 @@ button:hover,.action:hover,#main .actions li a:hover,.actions :is(a,input):hover
 #header #greeting ul.user,#header #greeting ul.user>li{float:none!important;height:auto!important;width:auto!important;line-height:normal!important;padding:0!important;overflow:visible!important;}
 #header #greeting ul.user>li{position:relative!important;margin:0 2px!important;}
 #header #greeting ul.user>li>a{display:block!important;margin:0!important;border:none!important;font-size:var(--l-56)!important;line-height:1.25!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;padding:2px 3px!important;color:var(--l-4)!important;background:transparent!important;white-space:normal!important;overflow:visible!important;}
+/* Bookmarks. */
 #outer #main .work.navigation li.chapter>button::after,#outer #main :is(.work,.bookmark).blurb>ul.tags li:is(.relationships,.warnings)::after{content:none!important;}
 #header #greeting ul.user>li>a:hover{opacity:0.7!important;}
 #header #greeting ul.user>li>a:focus,#outer #inner #main.series-show.series-show.series-show:is(*,dl):not(.works-show):not(.chapters-show)>ul.navigation.actions:not(.hidden,[hidden],.landmark,.work,.chapter,.pagination,.blurb *,.filters *,#workskin *,#feedback *,.splash *,.user.home>.primary.header *,:is(#collection-page,.collection.home.profile)>.primary.header *,.userstuff *,.work.navigation *,.chapter.actions *,.menu *,.dropdown *,.comment *,.thread *)>li:not(.hidden):not([hidden])>a:not(.hidden,[hidden],:has(img),[value="Subscribe"],[value^="Unsubscribe"],[value="Delete from History"],.works-search form .submit *):is(*,b.b.b.b.b.b).bookmark_form_placement_open:focus,#main :is(input,textarea,select):focus{outline:1px dotted var(--l-10)!important;}
@@ -63,12 +232,14 @@ button:hover,.action:hover,#main .actions li a:hover,.actions :is(a,input):hover
 #header ul.primary>li.search,#header #search{float:none!important;width:auto!important;height:auto!important;margin:0 auto!important;padding:0!important;}
 #header #search :is(fieldset,p){margin:0!important;padding:0!important;border:none!important;}
 #main form,fieldset,.verbose,.autocomplete,form :is(dl,dt,dd){background-color:var(--l-1)!important;color:var(--l-3)!important;border:none!important;box-shadow:none!important;}
+/* Buscadores. */
 textarea,select,input:is([type="text"],[type="search"],[type="password"],[type="email"],[type="number"],[type="url"]){background:var(--l-1)!important;color:var(--l-2)!important;border:none!important;border-radius:0!important;box-shadow:none!important;}
 #main form dt,#main :is(legend,label),#dashboard a,#dashboard a:visited{color:var(--l-4)!important;}
 ul.tags li:nth-child(3n/**/+1) a.tag,dl.meta dd li:nth-child(3n/**/+1) a.tag{color:var(--l-17)!important;}
 input[type="checkbox"],input[type="radio"]{accent-color:var(--l-6);}
 #header #search input#site_search,#main textarea#comment_content,#main textarea[name="comment[content]"],#main :is(#comments,#add_comment) textarea{background:var(--l-1)!important;color:var(--l-2)!important;border:2px dotted var(--l-10)!important;border-radius:2px!important;box-shadow:none!important;outline:none!important;}
 #header #search input#site_search{width:65%!important;max-width:380px!important;}
+/* Comentarios. */
 #main textarea#comment_content,#main textarea[name="comment[content]"],#main :is(#comments,#add_comment) textarea{box-sizing:border-box!important;padding:2px 8px!important;font-size:var(--l-62)!important;line-height:16px!important;height:24px!important;min-height:24px!important;max-height:88px!important;overflow-y:auto!important;resize:none!important;transition:height 0.2s ease!important;}
 #header #search input#site_search,#header #search input:is([type="text"],[type="search"]){height:24px!important;min-height:0!important;padding:2px 8px!important;line-height:1!important;box-sizing:border-box!important;}
 #main textarea[name="comment[content]"]:focus,#outer #inner #main #feedback .post.comment>form[id^="comment_for_"]>fieldset textarea.comment_form:focus,:is(#main textarea#comment_content,#main :is(#comments,#add_comment) textarea):focus{height:88px!important;}
@@ -131,6 +302,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--l-6);}
 a.tag,a.tag:is(:visited,:hover,:focus){background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;}
 ul.tags li:nth-child(3n/**/+2) a.tag,dl.meta dd li:nth-child(3n/**/+2) a.tag{color:var(--l-18)!important;}
 ul.tags li:nth-child(3n/**/+3) a.tag,dl.meta dd li:nth-child(3n/**/+3) a.tag{color:var(--l-19)!important;}
+/* Tarjetas de archivo. */
 .fandoms a.tag,.blurb .fandoms a.tag,dl.meta dd.fandom a.tag,dl.meta dd.fandom li:nth-child(n) a.tag{color:var(--l-8)!important;}
 ul.tags li.relationships:nth-child(n) a.tag,dl.meta dd.relationship li:nth-child(n) a.tag{color:var(--l-9)!important;background:transparent!important;font-weight:bold!important;font-style:italic!important;text-decoration:none!important;padding:2px 5px!important;}
 #outer #main.works-search:has(>h4.heading)>h2.heading,#main .splash :is(.browse,.favorite,.news,.readings,.social)>h3.heading{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:5px 0!important;text-align:left!important;}
@@ -145,7 +317,9 @@ ul.tags li.relationships:nth-child(n) a.tag,dl.meta dd.relationship li:nth-child
 #outer #main .splash :is(.browse,.favorite) li a{background-image:none!important;line-height:1.25!important;margin-top:0!important;margin-bottom:0!important;padding:0!important;}
 #outer #main.works-search:has(>h4.heading)>h2.heading{display:block!important;font-size:var(--l-58)!important;line-height:1.25!important;height:auto!important;width:auto!important;color:var(--l-3)!important;}
 #outer #inner #main .series.blurb>h6.landmark,#outer #inner #main .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>h6.landmark{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;}
+/* Clasificaciones y advertencias. */
 #outer #main ul.required-tags span:is(.rating,.category,.warnings,.iswip,.external-work){display:block!important;width:25px!important;height:25px!important;border:none!important;border-radius:0!important;box-shadow:none!important;}
+/* Leyenda de símbolos. */
 #symbols-key dl img{width:25px!important;height:25px!important;border:none!important;background:transparent!important;box-shadow:none!important;}
 #symbols-key,#symbols-key :is(dl,dt,dd,h3,h4){background-color:var(--l-1)!important;color:var(--l-2)!important;border:none!important;box-shadow:none!important;}
 #main .work.navigation a,#main ul.chapter.actions a,#main #feedback .navigation a,#main #feedback .actions :is(a,input){background:transparent!important;color:var(--l-4)!important;border:none!important;box-shadow:none!important;}
@@ -165,6 +339,7 @@ ul.tags li.relationships:nth-child(n) a.tag,dl.meta dd.relationship li:nth-child
 #outer #main :is(.work,.bookmark,.series).blurb>.header>h4.heading a,#outer #main :is(.bookmark,.series,.work).blurb>.header>h4.heading a:is(:hover,:visited,:focus){text-decoration:none!important;border-bottom:none!important;}
 #outer #main :is(.work,.bookmark,.series).blurb>.header>h4.heading a[rel="author"]{display:inline!important;font-weight:normal!important;color:var(--l-3)!important;}
 #outer #main :is(.work,.bookmark).blurb>.header>h4.heading{font-size:var(--l-79)!important;line-height:1.4!important;}
+/* Series. */
 #outer #main .series.blurb>.header>h4.heading{line-height:1.4!important;}
 #outer #main :is(.work,.bookmark,.series).blurb>.header>h4.heading>a{font-size:inherit!important;}
 :is(#outer #main :is(.work,.bookmark,.series).blurb>.header>h4.heading>a[href*="/works/"],#outer #main :is(.bookmark,.series).blurb>.header>h4.heading>a[href*="/series/"]):not([rel="author"]){display:block!important;margin-bottom:2px!important;font-size:var(--l-78)!important;line-height:1.25!important;}
@@ -206,6 +381,7 @@ a,a:link,a:visited,a:hover,a:focus,abbr,acronym{border-bottom-style:dotted;text-
 hr{border-style:dotted;}
 #outer #main .blurb ul.series a{text-decoration:none!important;border-bottom:1px dotted var(--l-10)!important;}
 #outer #main .blurb ul.series a:is(:hover,:focus){border-bottom-color:var(--l-11)!important;}
+/* Historial. */
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header>h4.heading,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header>h4.heading{font-size:var(--l-41)!important;line-height:1.4!important;}
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .collection.blurb>.header>h4.heading>a:first-child,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .collection.blurb>.header>h4.heading>a:first-child,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header>h4.heading>a:is([href*="/works/"],[href*="/series/"]):not([rel="author"]),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header>h4.heading>a:is([href*="/series/"],[href*="/works/"]):not([rel="author"]){font-size:var(--l-40)!important;line-height:1.25!important;margin-bottom:2px!important;}
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header>h5.fandoms,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header>h5.fandoms a,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>ul.tags a.tag,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>ul.series a,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header>h5.fandoms a,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header>h5.fandoms,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>ul.tags a.tag,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>ul.series a,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>dl.stats :is(a,dd),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>dl.stats :is(dd,a),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>:is(dl.stats,ul:is(.series,.tags)),#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>:is(dl.stats,ul:is(.tags,.series)){font-size:var(--l-41)!important;}
@@ -216,6 +392,7 @@ hr{border-style:dotted;}
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header ul.required-tags li,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header ul.required-tags span:is(.rating,.category,.warnings,.iswip,.external-work),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header ul.required-tags li,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header ul.required-tags span:is(.external-work,.warnings,.category,.rating,.iswip){width:25px!important;height:25px!important;}
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.header ul.required-tags,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.header ul.required-tags{width:54px!important;height:54px!important;}
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.actions a,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.actions input[type="submit"],#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb .user.module .actions a,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb .user.module .actions input[type="submit"],#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb .user.module .actions input[type="submit"],#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.actions input[type="submit"],#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb .user.module .actions a,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.actions a{font-size:var(--l-76)!important;padding:2px 4px!important;}
+/* Colecciones. */
 #outer #main.works-search .work.blurb~.work.blurb,#outer #main.works-index:not(.dashboard):not(.collections-index):not(.collections-show):not(.works-collected) .work.blurb~.work.blurb{margin-top:12px!important;}
 #outer #main input[type="submit"][value="Unsubscribe"]:not(.hidden),#outer #inner #main input[type="submit"][value="Unsubscribe"]:not(.hidden),#outer #main dl.subscription.index>dd form input[type="submit"][value^="Unsubscribe"]:not(.hidden),#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb>.actions input[type="submit"][value^="Unsubscribe"]:not(.hidden),#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .blurb .user.module .actions input[type="submit"][value^="Unsubscribe"]:not(.hidden),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb .user.module .actions input[type="submit"][value^="Unsubscribe"]:not(.hidden),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .blurb>.actions input[type="submit"][value^="Unsubscribe"]:not(.hidden),#outer #dashboard.own~#main :is(.home,.profile) .primary.header .actions input[type="submit"][value="Unsubscribe"]:not(.hidden){box-sizing:border-box!important;margin:0!important;border:none!important;box-shadow:none!important;text-shadow:none!important;vertical-align:middle!important;font-size:var(--l-39)!important;line-height:1.25!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;padding:2px 3px!important;color:var(--l-4)!important;background:transparent!important;white-space:normal!important;overflow:visible!important;}
 #header>h2{background-color:transparent!important;color:var(--l-3)!important;border:none!important;box-shadow:none!important;text-shadow:none!important;font-size:var(--l-78)!important;line-height:1.4!important;}
@@ -230,6 +407,7 @@ hr{border-style:dotted;}
 #outer #main .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>ul.tags>li:is(.warnings,.characters,.freeforms) a,#outer #main .series.blurb>ul.tags>li:is(.warnings,.characters,.freeforms) a{font-size:inherit!important;padding:0!important;word-wrap:break-word!important;white-space:normal!important;line-height:inherit!important;}
 #outer #main .series.blurb>ul.tags>li.relationships:not(.hidden):not([hidden])::after,#outer #main .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>ul.tags>li.relationships:not(.hidden):not([hidden])::after,#outer #main .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>ul.tags>li:is(.relationships,.warnings,.characters,.freeforms):last-child::after,#outer #main .series.blurb>ul.tags>li:is(.relationships,.warnings,.characters,.freeforms):last-child::after{content:none!important;}
 #outer #inner #main #feedback .post.comment:not(#add_comment .post.comment)>form[id^="comment_for_"]>fieldset:has(>h4.heading):has(>p.footnote)>p.character_counter{font-size:var(--l-60)!important;}
+/* Preferencias. */
 #outer #inner #main#main#main#main#main:is(.preferences-index,.preferences-edit,:has(>form[action*="/preferences"]))>ul.navigation.actions>li:is(:nth-child(3),:nth-child(4))>a{font-size:var(--l-69)!important;}
 #outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>ul.tags>li:is(.relationships,.warnings,.characters,.freeforms) a,#outer #main.dashboard:not(.works-show):not(.chapters-show):not(.works-search) .series.blurb>ul.tags>li:is(.relationships,.warnings,.characters,.freeforms) a,#outer #inner #main .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>.header>h4.heading a:is([rel="author"],:not([href*="/series/"])),#outer #inner #main .series.blurb>.header>h4.heading a:is([rel="author"],:not([href*="/series/"])),#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>ul.tags>li:is(.relationships,.characters,.freeforms,.warnings) a,#outer #main:is(.bookmarks-index,.bookmarks-search,.readings-index,.works-drafts,.works-collected,.collections-index,.collections-show) .series.blurb>ul.tags>li:is(.relationships,.characters,.freeforms,.warnings) a{font-size:inherit!important;}
 #outer #main .series.blurb>ul.tags>li[id*="_category_"]>strong>a,#outer #main .bookmark.blurb:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"]))>ul.tags>li[id*="_category_"]>strong>a{color:var(--l-4)!important;border-bottom:1px dotted var(--l-10)!important;text-decoration:none!important;font-weight:normal!important;}
@@ -841,6 +1019,7 @@ html::-webkit-scrollbar-thumb,:is(#outer,#modal,#tos_prompt)::-webkit-scrollbar-
 #outer #inner #main#main#main#main .bookmark.blurb:not(:has(>.header>h4.heading>a[href*="/series/"]:not([rel="author"])))>.header.header>p.datetime{position:absolute!important;top:22px!important;right:0!important;margin:0!important;white-space:nowrap!important;}
 #outer #dashboard.own~#main#main#main#main#main .user.home>.primary.header>ul.actions>li>a[href$="/invitations"]{font-size:var(--l-75)!important;line-height:1.2!important;}
 #outer #inner #main :is(ul,ol).collection.index{margin:0!important;padding:0!important;}
+/* Banner administrativo. */
 #outer #admin-banner,#outer #admin-banner .userstuff,#outer #admin-banner .userstuff *{color:#E3E8DD!important;}
 #outer #admin-banner{background:#2C3726!important;border:1px dotted #7D9270!important;box-shadow:none!important;}
 #outer #admin-banner .userstuff a{color:#C7D9B6!important;text-decoration:underline!important;}
@@ -917,6 +1096,7 @@ html::-webkit-scrollbar-thumb,:is(#outer,#modal,#tos_prompt)::-webkit-scrollbar-
 #outer #header h1.heading :is(span,sup){display:inline!important;color:var(--l-3)!important;}
 #outer #header .logo{filter:grayscale(100%) sepia(70%) hue-rotate(22deg) saturate(60%) brightness(95%)!important;opacity:0.9!important;}
 #outer #main dl.stats>dt:not(.language:has(+dd.language),.words:has(+dd.words),.chapters:has(+dd.chapters),.comments:has(+dd.comments),.kudos:has(+dd.kudos),.bookmarks:has(+dd.bookmarks),.hits:has(+dd.hits),.works:has(+dd.works),.collections:has(+dd.collections),.subcollections:has(+dd.subcollections)){display:inline!important;position:static!important;float:none!important;width:auto!important;height:auto!important;margin:0 2px 0 0!important;padding:0!important;overflow:visible!important;clip:auto!important;font-size:inherit!important;white-space:nowrap!important;}
+/* Estadísticas. */
 #outer #main dl.stats>dd{display:inline-block!important;float:none!important;margin-left:0!important;margin-right:6px!important;}
 #outer #inner #main>.work:has(>ul.work.navigation.actions):has(>#work-skin>#workskin>.preface)>.wrapper>dl.work.meta>dd.stats>dl.stats>dt:not(.published,.status):not(.language:has(+dd.language),.words:has(+dd.words),.chapters:has(+dd.chapters),.comments:has(+dd.comments),.kudos:has(+dd.kudos),.bookmarks:has(+dd.bookmarks),.hits:has(+dd.hits),.works:has(+dd.works),.collections:has(+dd.collections),.subcollections:has(+dd.subcollections)){order:50!important;display:block!important;flex:0 0 auto!important;margin:3px 2px 3px 0!important;font-size:var(--l-55)!important;line-height:1.35!important;}
 #outer #inner #main .bookmark.blurb>.user.module.own>ul.actions>li>a:not(.hidden,[hidden]){white-space:normal!important;}
@@ -1025,8 +1205,8 @@ img[src$="/icon_collection.png"]{width:0!important;height:0!important;padding:50
 #outer #header #search :is(input,button)[type="submit"]:not(.hidden,[hidden]){margin:0 0 0 4px!important;}
 #outer #dashboard~#main :is(.home,.profile) .primary.header>p.icon img:is([src$="/icon_user.png"],[src$="/icon_guest.png"],[src$="/icon_skin.png"],[src$="/icon_skins.png"],[src$="/icon_collection.png"]),#outer #main :is(#collection-page,.collection.home.profile)>.primary.header>p.icon img:is([src$="/icon_user.png"],[src$="/icon_guest.png"],[src$="/icon_skin.png"],[src$="/icon_skins.png"],[src$="/icon_collection.png"]){width:0!important;height:0!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;padding:85px 0 0 85px!important;box-sizing:content-box!important;border:0!important;vertical-align:middle!important;background-origin:padding-box!important;background-clip:padding-box!important;}
 #outer #main .comment .icon img:is([src$="/icon_user.png"],[src$="/icon_guest.png"],[src$="/icon_skin.png"],[src$="/icon_skins.png"],[src$="/icon_collection.png"]){width:0!important;height:0!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;padding:40px 0 0 40px!important;box-sizing:content-box!important;border:0!important;vertical-align:middle!important;background-origin:padding-box!important;background-clip:padding-box!important;}
+/* Metadatos de obras. */
 #outer #main dl.work.meta>:is(dt.warning,dd.warning){display:block!important;float:none!important;position:static!important;width:auto!important;max-width:100%!important;visibility:visible!important;overflow:visible!important;height:auto!important;}
-
 /* Softbound Folio | DraftFix: orden interior */
 #outer #inner #main>.work:has(>ul.work.navigation.actions):has(>#work-skin>#workskin>.preface):has(>#work-skin>#workskin>#chapters>.chapter.draft>.draft-chapter)>ul.work.navigation.actions>li:is(.add,.edit):not(.hidden,[hidden]){order:56!important;}
 #outer #inner #main>.work:has(>ul.work.navigation.actions):has(>#work-skin>#workskin>.preface):has(>#work-skin>#workskin>#chapters>.chapter.draft>.draft-chapter)>ul.work.navigation.actions>li.add:not(.hidden,[hidden]),#outer #inner #main>.work:has(>ul.work.navigation.actions):has(>#work-skin>#workskin>.preface):has(>#work-skin>#workskin>#chapters>.chapter.draft>.draft-chapter)>ul.work.navigation.actions:not(:has(>li.add:not(.hidden,[hidden])))>li.edit:not(.hidden,[hidden]){margin-left:auto!important;}
